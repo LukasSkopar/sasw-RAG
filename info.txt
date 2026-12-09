@@ -1,0 +1,118 @@
+2. Prečítané súbory a dátové zdroje
+Kód a konfigurácia
+- app/app.py
+- app/rag/config.py
+- app/rag/pdf_loader.py
+- app/rag/ontology_loader.py
+- app/rag/chunking.py
+- app/rag/embeddings.py
+- app/rag/vector_store.py
+- app/rag/retrieval.py
+- app/rag/prompts.py
+- app/rag/llm.py
+- app/rag/chat_store.py
+- test_rag.py
+- benchmark_rag.py — kľúčové časti: definícia benchmarku, index, warm-up, request, main, summary a grafy
+- Dockerfile
+- docker-compose.yml
+- requirements.txt
+- .dockerignore
+- README.md
+- company_server.owl — hlavička, triedy, restrictions, pamäťové bands, inštancie rack01 a blade01
+- PDFs/*.pdf — všetkých 10 PDF extrahovaných cez pypdf; obsah strán overený
+Dátové zdroje pre čísla v dokumentácii
+- benchmark_results/run_2026-12-01_12-16-19/summary.md
+- benchmark_results/run_2026-12-01_12-16-19/benchmark_results.csv
+- benchmark_results/run_2026-12-01_12-16-19/run_config.json
+- benchmark_results/run_2026-12-01_12-16-19/warmups.csv
+- benchmark_results/run_2026-12-01_12-16-19/charts/
+- benchmark_results/run_2026-12-01_10-35-03/summary.md — starší beh pre porovnanie variability
+- /app/data/test_rag.db v Docker volume sasw_chat_db — read-only, 30 meraní: 10 otázok × 1 beh × 3 modely
+- /app/data/rag_chat.db — read-only, 2 konverzácie a 2 benchmarky
+- /app/data/benchmark_export_test.csv a .json — kontrola štruktúry exportu
+- sasw_rag_index/rag_index.sqlite3 — produkčný index: 212 chunkov, 52 PDF + 160 OWL, dimenzia 1024
+- testovací index /app/data/test_vector_store/rag_index.sqlite3
+- Docker volumes sasw_ollama_data, sasw_rag_index, sasw_chat_db
+Poznámka: answers.txt má približne 860 KB; nečítal som ho celý. Čísla v dokumentácii vychádzajú z CSV, summary.md, run_config.json, SQLite a kódu. Testovacie odpovede z test_rag.db som prešiel celé.
+3. Nesúlady medzi README/zadaním a kódom
+1. README vs Dockerfile
+- README.md:290 hovorí, že Dockerfile kopíruje app/ a test_rag.py.
+- Skutočný Dockerfile:13-15 kopíruje aj benchmark_rag.py.
+- README tiež uvádza zjednodušený CMD bez --server.headless a --browser.gatherUsageStats; skutočný CMD je v Dockerfile:26.
+2. README strom projektu
+- README.md:591-619 neuvádza benchmark_rag.py, benchmark_results/ ani nové docs/.
+- Skutočný projekt ich obsahuje.
+3. README zoznam environment premenných
+- README.md:514-523 uvádza iba časť premenných.
+- config.py reálne podporuje aj DEFAULT_GENERATION_MODEL, OLLAMA_READ_TIMEOUT, EMBEDDING_READ_TIMEOUT, EMBEDDING_BATCH_SIZE, CHUNK_SIZE a CHUNK_OVERLAP.
+- README ich neuvádza, hoci ich možno použiť bez zásahu do kódu.
+4. README neuvádza OWL chunk parametre
+- README dokumentuje PDF chunk 800/150.
+- config.py:103-104 má OWL chunk 1200/150; v README to nie je výslovne uvedené.
+5. README predvolený test vs uložený test
+- README.md:388 správne hovorí, že predvolený test je 5 otázok × 3 behy × 3 modely.
+- Uložený test_rag.db však obsahuje 30 meraní, teda 10 otázok × 1 beh × 3 modely.
+- Nejde o rozpor v kóde, ale o rozdiel medzi dokumentovaným predvoleným správaním a dostupným dôkazom. Plný 3-behový test v projekte uložený nie je.
+6. Zadanie o cestách vs skutočný projekt
+- Pôvodné očakávanie bolo ./data/pdfs/*.pdf a ./data/ontology/knowledge_base.owl.
+- Projekt reálne používa ./PDFs/ a ./company_server.owl.
+- benchmark_rag.py:554-612 má fallback a run_config.json túto skutočnosť zaznamenáva. Dokumentácia preto používa reálne cesty.
+7. Benchmark 512 vs UI output budget
+- benchmark_rag.py:94-95 nastavuje fixných 512 tokenov pre benchmark.
+- UI používa config.py:120-130: 1024/1400/3072 podľa kontextu.
+- Nie je to chyba, ale rozdiel medzi benchmarkovým a používateľským režimom; v dokumentácii je vysvetlený.
+8. Test correctness a falošne pozitívny checker
+- test_rag.py používa keyword checker.
+- Llama q10 je automaticky vyhodnotená ako správna, hoci tvrdí, že server možno zaradiť do PhysicalServer aj VirtualServer, pretože triedy sú disjunktné.
+- Príčina: checker hľadá reťazec no, ktorý sa nachádza v slove „disjunktnosť“.
+- V dokumentácii je to uvedené ako manuálna nezrovnalosť.
+9. Aktuálny stav služieb
+- Pri kontrole nebežali kontajnery ollama ani rag-app.
+- Dokumentácia preto vychádza z uložených benchmarkov, SQLite a indexu, nie z aktuálneho live behu.
+- Pred obhajobou treba spustiť docker compose up -d a overiť modely.
+4. Čo treba doplniť ručne
+1. Meno autora na titulnej strane a v PDF metadátach.
+- V PDF je Autor: ______________________ (doplniť).
+- V docs/generate_docs.py je potrebné upraviť aj parameter author= v make_doc().
+2. Presný názov predmetu — teraz je „Sémantický a sociálny web“. Ak sa má volať inak, treba upraviť titulnú stranu.
+3. Dátum a verzia — teraz 9. december 2026 a verzia 1.0; podľa potreby upraviť.
+4. Screenshoty — v projekte nie sú žiadne screenshoty. V kapitole 9 sú pripravené placeholdery:
+- [Sem vložiť screenshot: hlavná obrazovka aplikácie s otvorenou konverzáciou a zobrazenými zdrojmi.]
+- [Sem vložiť screenshot: záložka Porovnanie modelov s tabuľkou a tlačidlami exportu CSV/JSON.]
+- Ak chceš, doplň aj tretí screenshot sidebaru s výberom modelu, kontextu a top-k.
+5. Testovacia DB nie je automaticky čítaná generátorom.
+- Tabuľka testu je v generate_docs.py uložená ako konštanta TEST_SUMMARY z reálneho test_rag.db.
+- Ak sa testovacia DB zmení, treba aktualizovať konštantu alebo doplniť načítanie DB.
+- Benchmarkové tabuľky a grafy sa aktualizujú automaticky z najnovšieho kompletného behu.
+6. Ak spustíš nový benchmark, stačí znovu spustiť generátor; vyberie najnovší kompletný beh. Starší beh v kapitole 11.5 je však uvedený pevne.
+7. Ak budeš chcieť plný fair test, treba spustiť test_rag.py --all-questions --runs 3 a výsledky doplniť. Teraz je k dispozícii iba 10×1.
+5. Neoverené tvrdenia a ako som ich formuloval
+ 1. Prečo bol druhý 135-beh rýchlejší
+- Nie je to instrumentálne zmerané.
+- V dokumentácii je formulácia „pravdepodobne cache, teplota alebo poradie“, nie kauzálne tvrdenie.
+ 2. Kvantizácia Qwen3 a Gemma3
+- Tagy qwen3:4b a gemma3:4b neuvádzajú konkrétnu kvantizáciu.
+- V dokumentácii je preto „tag neuvádza kvantizáciu“, iba Llama má priznané Q4_K_M.
+ 3. Presný CLI príkaz uloženého testu
+- V test_rag.db nie je uložený argument parser ani príkaz.
+- Z 30 meraní vyplýva 10 otázok × 1 beh × 3 modely; v dokumentácii je to uvedené ako fakt z dát, nie ako presný príkaz.
+ 4. Aktuálna live dostupnosť modelov
+- V čase generovania dokumentácie nebežali kontajnery.
+- Dokumentácia používa formulácie „podľa uloženého behu“ a „v benchmarku bolo“, nie „teraz beží“.
+ 5. Všeobecná kvalita modelov
+- Nemám dostatočne veľkú vzorku na tvrdenie, že Qwen3 je globálne najlepší.
+- Dokument hovorí iba „v kontrolnom teste bol Qwen3 najpresnejší 10/10“, s uvedením kontextu 10 otázok × 1 beh.
+ 6. Veľkosť pamäte 32 GB vs 27,21 GB
+- Cieľový notebook má 32 GB, ale kontajner v benchmarku videl 27,21 GB.
+- Dokument používa konkrétne číslo 27,21 GB z run_config.json, nie všeobecné 32 GB.
+ 7. Kvantitatívne parametre modelov
+- Veľkosti 3,09 / 2,74 / 5,33 GB sú priemery z /api/ps v benchmarku.
+- V dokumente sú označené ako „približne“, nie ako presná veľkosť súboru.
+ 8. Trénovanie modelov
+- V projekte nie je tréningový kód, LoRA ani Modelfile.
+- Dokument hovorí „v projekte nie je tréningový kód“, nie „modely nikdy neboli trénované“ v absolútnom zmysle.
+ 9. Prompt injection
+- Nie je implementovaná ochrana; dokument to uvádza ako overené obmedzenie, nie ako hotovú funkciu.
+10. OWL reasoning
+- Aplikácia nie je OWL DL reasoner; dokument to uvádza priamo a vysvetľuje, čo reálne odvodzuje.
+Celkové overenie PDF: 23 strán, A4, 563 121 bajtov, diakritika prítomná, žiadne emoji, 0 prekročení okrajov, všetky stránky majú obsah.

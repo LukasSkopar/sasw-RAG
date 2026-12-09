@@ -1,0 +1,1043 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rdf:RDF xmlns:cs="https://example.org/company-server#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xml:base="https://example.org/company-server">
+    <owl:Ontology rdf:about="https://example.org/company-server">
+        <rdfs:label>Company Server Ontology</rdfs:label>
+        <owl:versionInfo>1.1</owl:versionInfo>
+        <rdfs:comment>Educational company-server ontology adapted from untitled-ontology-8.owl. Preserves the principal demonstrated OWL constructs, including inclusive and exclusive datatype bounds. Memory bands and location assignments are illustrative assignment conventions, not industry standards. Snapshot model: exactly one positive integer memoryGB value and one string location value per server. RackServer and StorageServer may overlap and may have distinct managers from ITDepartment and OperationsDepartment. Duplicate assertions were removed. XML, references, datatype ranges, named-individual restrictions and selected logical consequences were checked programmatically; no complete OWL DL reasoner was run.</rdfs:comment>
+    </owl:Ontology>
+    <owl:Class rdf:about="https://example.org/company-server#Server">
+        <rdfs:label>Server</rdfs:label>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#Department"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#Service"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#usesBackupServer"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#Server"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#PhysicalServer">
+        <rdfs:label>PhysicalServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:comment>Form-factor categories and workload-role categories may overlap where their restrictions are compatible. In particular, RackServer and StorageServer may overlap. Their required ITDepartment and OperationsDepartment managers may be distinct individuals; neither class restricts all managers to its specific department. Location assignments are illustrative conventions.</rdfs:comment>
+        <owl:disjointWith rdf:resource="https://example.org/company-server#VirtualServer"/>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#VirtualServer">
+        <rdfs:label>VirtualServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Server"/>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#RackServer">
+        <rdfs:label>RackServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#PhysicalServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#Department"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#WebService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#TowerServer">
+        <rdfs:label>TowerServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#PhysicalServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#HRDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#HRDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#FileService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#BladeServer">
+        <rdfs:label>BladeServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#PhysicalServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#FinanceDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#FinanceDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#DatabaseService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#EdgeServer">
+        <rdfs:label>EdgeServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#PhysicalServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#SalesDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#SalesDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#WebService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BranchOffice</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#StorageServer">
+        <rdfs:label>StorageServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#PhysicalServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#OperationsDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#Department"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#FileService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#ComputeServer">
+        <rdfs:label>ComputeServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#PhysicalServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#DatabaseService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#ManagementServer">
+        <rdfs:label>ManagementServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#PhysicalServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#MailService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#ProductionVM">
+        <rdfs:label>ProductionVM</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#VirtualServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#WebService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VirtualCluster</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#TestVM">
+        <rdfs:label>TestVM</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#VirtualServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#WebService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VirtualCluster</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#DevelopmentVM">
+        <rdfs:label>DevelopmentVM</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#VirtualServer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#managedBy"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#ITDepartment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hosts"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#WebService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#location"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VirtualCluster</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#Department">
+        <rdfs:label>Department</rdfs:label>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#manages"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#Server"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#supports"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#Service"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#ITDepartment">
+        <rdfs:label>ITDepartment</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Department"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#manages"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#RackServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#supports"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#WebService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#FinanceDepartment">
+        <rdfs:label>FinanceDepartment</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Department"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#manages"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#BladeServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#supports"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#DatabaseService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#HRDepartment">
+        <rdfs:label>HRDepartment</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Department"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#manages"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#TowerServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#supports"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#FileService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#SalesDepartment">
+        <rdfs:label>SalesDepartment</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Department"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#manages"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#EdgeServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#supports"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#WebService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#OperationsDepartment">
+        <rdfs:label>OperationsDepartment</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Department"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#manages"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#StorageServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#supports"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#FileService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#Service">
+        <rdfs:label>Service</rdfs:label>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hostedOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#Server"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#dependsOn"/>
+                <owl:allValuesFrom rdf:resource="https://example.org/company-server#Service"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#WebService">
+        <rdfs:label>WebService</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Service"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hostedOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#RackServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#dependsOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#AuthenticationService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#DatabaseService">
+        <rdfs:label>DatabaseService</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Service"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hostedOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#BladeServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#dependsOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#AuthenticationService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#FileService">
+        <rdfs:label>FileService</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Service"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hostedOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#StorageServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#dependsOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#AuthenticationService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#MailService">
+        <rdfs:label>MailService</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Service"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hostedOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#ManagementServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#dependsOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#AuthenticationService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#AuthenticationService">
+        <rdfs:label>AuthenticationService</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Service"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#hostedOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#ManagementServer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://example.org/company-server#dependsOn"/>
+                <owl:someValuesFrom rdf:resource="https://example.org/company-server#DatabaseService"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#CapacityTier">
+        <rdfs:label>CapacityTier</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:comment>A classification of servers, not a separate tier object. Membership is inferred from memoryGB.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#StandardCapacity">
+        <rdfs:label>StandardCapacity</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#CapacityTier"/>
+        <owl:disjointWith rdf:resource="https://example.org/company-server#HighCapacity"/>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#HighCapacity">
+        <rdfs:label>HighCapacity</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#CapacityTier"/>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#TinyMemoryServer">
+        <rdfs:label>TinyMemoryServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#StandardCapacity"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/company-server#Server"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</xsd:maxInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Illustrative RAM band: 1 GB &lt;= memoryGB &lt; 8 GB.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#SmallMemoryServer">
+        <rdfs:label>SmallMemoryServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#StandardCapacity"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/company-server#Server"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Illustrative RAM band: 8 GB &lt;= memoryGB &lt; 16 GB.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#MediumMemoryServer">
+        <rdfs:label>MediumMemoryServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#StandardCapacity"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/company-server#Server"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Illustrative RAM band: 16 GB &lt;= memoryGB &lt; 32 GB.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#LargeMemoryServer">
+        <rdfs:label>LargeMemoryServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#StandardCapacity"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/company-server#Server"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Illustrative RAM band: 32 GB &lt;= memoryGB &lt; 64 GB.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#VeryLargeMemoryServer">
+        <rdfs:label>VeryLargeMemoryServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#HighCapacity"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/company-server#Server"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Illustrative RAM band: 64 GB &lt;= memoryGB &lt; 128 GB.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#EnterpriseMemoryServer">
+        <rdfs:label>EnterpriseMemoryServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#HighCapacity"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/company-server#Server"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">256</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Illustrative RAM band: 128 GB &lt;= memoryGB &lt; 256 GB.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#HighMemoryServer">
+        <rdfs:label>HighMemoryServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#HighCapacity"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/company-server#Server"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">256</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Illustrative RAM band: 256 GB &lt;= memoryGB &lt; 512 GB.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:about="https://example.org/company-server#ExtremeMemoryServer">
+        <rdfs:label>ExtremeMemoryServer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="https://example.org/company-server#HighCapacity"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://example.org/company-server#Server"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://example.org/company-server#memoryGB"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Illustrative RAM band: 512 GB &lt;= memoryGB.</rdfs:comment>
+    </owl:Class>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#managedBy">
+        <rdfs:label>managedBy</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Department"/>
+        <owl:inverseOf rdf:resource="https://example.org/company-server#manages"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#manages">
+        <rdfs:label>manages</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Department"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Server"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#hosts">
+        <rdfs:label>hosts</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Service"/>
+        <owl:inverseOf rdf:resource="https://example.org/company-server#hostedOn"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#hostedOn">
+        <rdfs:label>hostedOn</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Service"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Server"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#supports">
+        <rdfs:label>supports</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Department"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Service"/>
+        <owl:inverseOf rdf:resource="https://example.org/company-server#supportedBy"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#supportedBy">
+        <rdfs:label>supportedBy</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Service"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Department"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#usesBackupServer">
+        <rdfs:label>usesBackupServer</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Server"/>
+        <owl:inverseOf rdf:resource="https://example.org/company-server#backsUp"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#backsUp">
+        <rdfs:label>backsUp</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Server"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#dependsOn">
+        <rdfs:label>dependsOn</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Service"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Service"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="https://example.org/company-server#connectedTo">
+        <rdfs:label>connectedTo</rdfs:label>
+        <rdfs:domain rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:range rdf:resource="https://example.org/company-server#Server"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    </owl:ObjectProperty>
+    <owl:DatatypeProperty rdf:about="https://example.org/company-server#memoryGB">
+        <rdfs:domain rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:comment>Installed or allocated RAM in integer GB, using the assignment's simplified units.</rdfs:comment>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="https://example.org/company-server#location">
+        <rdfs:domain rdf:resource="https://example.org/company-server#Server"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:comment>A physical site or logical hosting location.</rdfs:comment>
+    </owl:DatatypeProperty>
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/company-server#ITDepartment"/>
+            <rdf:Description rdf:about="https://example.org/company-server#FinanceDepartment"/>
+            <rdf:Description rdf:about="https://example.org/company-server#HRDepartment"/>
+            <rdf:Description rdf:about="https://example.org/company-server#SalesDepartment"/>
+            <rdf:Description rdf:about="https://example.org/company-server#OperationsDepartment"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/company-server#WebService"/>
+            <rdf:Description rdf:about="https://example.org/company-server#DatabaseService"/>
+            <rdf:Description rdf:about="https://example.org/company-server#FileService"/>
+            <rdf:Description rdf:about="https://example.org/company-server#MailService"/>
+            <rdf:Description rdf:about="https://example.org/company-server#AuthenticationService"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/company-server#RackServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#TowerServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#BladeServer"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/company-server#ProductionVM"/>
+            <rdf:Description rdf:about="https://example.org/company-server#TestVM"/>
+            <rdf:Description rdf:about="https://example.org/company-server#DevelopmentVM"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/company-server#TinyMemoryServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#SmallMemoryServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#MediumMemoryServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#LargeMemoryServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#VeryLargeMemoryServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#EnterpriseMemoryServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#HighMemoryServer"/>
+            <rdf:Description rdf:about="https://example.org/company-server#ExtremeMemoryServer"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#it_department">
+        <rdf:type rdf:resource="https://example.org/company-server#ITDepartment"/>
+        <rdfs:label>it_department</rdfs:label>
+        <cs:supports rdf:resource="https://example.org/company-server#company_web"/>
+        <cs:supports rdf:resource="https://example.org/company-server#company_database"/>
+        <cs:supports rdf:resource="https://example.org/company-server#company_mail"/>
+        <cs:supports rdf:resource="https://example.org/company-server#company_authentication"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#finance_department">
+        <rdf:type rdf:resource="https://example.org/company-server#FinanceDepartment"/>
+        <rdfs:label>finance_department</rdfs:label>
+        <cs:supports rdf:resource="https://example.org/company-server#company_database"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#hr_department">
+        <rdf:type rdf:resource="https://example.org/company-server#HRDepartment"/>
+        <rdfs:label>hr_department</rdfs:label>
+        <cs:supports rdf:resource="https://example.org/company-server#company_files"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#sales_department">
+        <rdf:type rdf:resource="https://example.org/company-server#SalesDepartment"/>
+        <rdfs:label>sales_department</rdfs:label>
+        <cs:supports rdf:resource="https://example.org/company-server#company_web"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#operations_department">
+        <rdf:type rdf:resource="https://example.org/company-server#OperationsDepartment"/>
+        <rdfs:label>operations_department</rdfs:label>
+        <cs:supports rdf:resource="https://example.org/company-server#company_files"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#company_web">
+        <rdf:type rdf:resource="https://example.org/company-server#WebService"/>
+        <rdfs:label>company_web</rdfs:label>
+        <cs:dependsOn rdf:resource="https://example.org/company-server#company_authentication"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#company_database">
+        <rdf:type rdf:resource="https://example.org/company-server#DatabaseService"/>
+        <rdfs:label>company_database</rdfs:label>
+        <cs:dependsOn rdf:resource="https://example.org/company-server#company_authentication"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#company_files">
+        <rdf:type rdf:resource="https://example.org/company-server#FileService"/>
+        <rdfs:label>company_files</rdfs:label>
+        <cs:dependsOn rdf:resource="https://example.org/company-server#company_authentication"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#company_mail">
+        <rdf:type rdf:resource="https://example.org/company-server#MailService"/>
+        <rdfs:label>company_mail</rdfs:label>
+        <cs:dependsOn rdf:resource="https://example.org/company-server#company_authentication"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#company_authentication">
+        <rdf:type rdf:resource="https://example.org/company-server#AuthenticationService"/>
+        <rdfs:label>company_authentication</rdfs:label>
+        <cs:dependsOn rdf:resource="https://example.org/company-server#company_database"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#rack01">
+        <rdf:type rdf:resource="https://example.org/company-server#RackServer"/>
+        <rdfs:label>rack01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#it_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_web"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#tower01">
+        <rdf:type rdf:resource="https://example.org/company-server#TowerServer"/>
+        <rdfs:label>tower01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#hr_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_files"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#blade01">
+        <rdf:type rdf:resource="https://example.org/company-server#BladeServer"/>
+        <rdfs:label>blade01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#finance_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_database"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#edge01">
+        <rdf:type rdf:resource="https://example.org/company-server#EdgeServer"/>
+        <rdfs:label>edge01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#sales_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_web"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BranchOffice</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#storage01">
+        <rdf:type rdf:resource="https://example.org/company-server#StorageServer"/>
+        <rdfs:label>storage01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#operations_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_files"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">256</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</cs:location>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#compute01">
+        <rdf:type rdf:resource="https://example.org/company-server#ComputeServer"/>
+        <rdfs:label>compute01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#it_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_database"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#management01">
+        <rdf:type rdf:resource="https://example.org/company-server#ManagementServer"/>
+        <rdfs:label>management01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#it_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_mail"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MainDataCenter</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_authentication"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#production_vm01">
+        <rdf:type rdf:resource="https://example.org/company-server#ProductionVM"/>
+        <rdfs:label>production_vm01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#it_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_web"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VirtualCluster</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#test_vm01">
+        <rdf:type rdf:resource="https://example.org/company-server#TestVM"/>
+        <rdfs:label>test_vm01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#it_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_web"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VirtualCluster</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="https://example.org/company-server#development_vm01">
+        <rdf:type rdf:resource="https://example.org/company-server#DevelopmentVM"/>
+        <rdfs:label>development_vm01</rdfs:label>
+        <cs:managedBy rdf:resource="https://example.org/company-server#it_department"/>
+        <cs:hosts rdf:resource="https://example.org/company-server#company_web"/>
+        <cs:memoryGB rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</cs:memoryGB>
+        <cs:location rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VirtualCluster</cs:location>
+        <cs:usesBackupServer rdf:resource="https://example.org/company-server#storage01"/>
+        <cs:connectedTo rdf:resource="https://example.org/company-server#management01"/>
+    </owl:NamedIndividual>
+    <owl:AllDifferent>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://example.org/company-server#it_department"/>
+            <rdf:Description rdf:about="https://example.org/company-server#finance_department"/>
+            <rdf:Description rdf:about="https://example.org/company-server#hr_department"/>
+            <rdf:Description rdf:about="https://example.org/company-server#sales_department"/>
+            <rdf:Description rdf:about="https://example.org/company-server#operations_department"/>
+            <rdf:Description rdf:about="https://example.org/company-server#company_web"/>
+            <rdf:Description rdf:about="https://example.org/company-server#company_database"/>
+            <rdf:Description rdf:about="https://example.org/company-server#company_files"/>
+            <rdf:Description rdf:about="https://example.org/company-server#company_mail"/>
+            <rdf:Description rdf:about="https://example.org/company-server#company_authentication"/>
+            <rdf:Description rdf:about="https://example.org/company-server#rack01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#tower01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#blade01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#edge01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#storage01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#compute01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#management01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#production_vm01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#test_vm01"/>
+            <rdf:Description rdf:about="https://example.org/company-server#development_vm01"/>
+        </owl:distinctMembers>
+    </owl:AllDifferent>
+</rdf:RDF>

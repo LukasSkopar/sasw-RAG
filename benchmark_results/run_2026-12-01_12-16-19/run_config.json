@@ -1,0 +1,1225 @@
+{
+  "script_version": "1.0.0",
+  "run_id": "2026-12-01_12-16-19",
+  "started_at_utc": "2026-12-01T12:16:19Z",
+  "finished_at_utc": "2026-12-01T13:30:08Z",
+  "status": "completed",
+  "success": true,
+  "models": [
+    "qwen3:4b",
+    "gemma3:4b",
+    "llama3.1:8b-instruct-q4_K_M"
+  ],
+  "context_sizes": [
+    2048,
+    4096,
+    8192
+  ],
+  "chunk_counts": [
+    4,
+    6,
+    8
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Aké sú hlavné témy alebo pojmy pokryté v dokumentoch a ontológii?"
+    },
+    {
+      "id": "q2",
+      "text": "Porovnaj kľúčové pojmy alebo koncepty uvedené v dokumentoch a vysvetli ich vzťah."
+    },
+    {
+      "id": "q3",
+      "text": "Ktoré časti dokumentov alebo ontológie sa týkajú správy serverov a oddelení? Uveď konkrétne zdroje."
+    },
+    {
+      "id": "q4",
+      "text": "Zhrň najdôležitejšie zistenia z poskytnutých dokumentov."
+    },
+    {
+      "id": "q5",
+      "text": "Aké obmedzenia, výnimky alebo neurčité oblasti sa objavujú v dokumentoch alebo ontológii?"
+    }
+  ],
+  "domain_topic": "správy serverov a oddelení",
+  "question_language": "sk",
+  "temperature": 0.1,
+  "seed": 42,
+  "output_token_limit_policy": "fixed 512 primary output tokens for every model and every context so the benchmark is comparable; the existing Qwen emergency fallback is allowed but flagged when it exceeds the primary limit",
+  "output_token_limits": {
+    "2048": 512,
+    "4096": 512,
+    "8192": 512
+  },
+  "max_output_tokens_default_if_missing": null,
+  "ollama_base_url": "http://ollama:11434",
+  "embedding_model": "bge-m3",
+  "request_timeout_seconds": 900,
+  "expected_requests": 135,
+  "warmups_per_combination": 1,
+  "igpu": {
+    "detected": true,
+    "allocation_gb": 4.0,
+    "detection_source": "/sys/class/drm/card1/device/mem_info_vram_total",
+    "cards": [
+      {
+        "card": "card1",
+        "vram_total_bytes": 4294967296,
+        "vram_total_gb": 4.0,
+        "detection_source": "/sys/class/drm/card1/device/mem_info_vram_total",
+        "uevent": "DRIVER=amdgpu\nPCI_CLASS=30000\nPCI_ID=1002:1900\nPCI_SUBSYS_ID=17AA:3818\nPCI_SLOT_NAME=0000:04:00.0\nMODALIAS=pci:v00001002d00001900sv000017AAsd00003818bc03sc00i00"
+      }
+    ],
+    "gpu_lspci": [
+      "card1: PCI_ID=1002:1900"
+    ],
+    "note": "Read-only detection from Linux sysfs; no BIOS, driver, Docker or iGPU allocation setting was changed by this script."
+  },
+  "system": {
+    "hostname": "2e6c6266f994",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.41",
+    "python": "3.11.18",
+    "cpu_model": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+    "cpu_logical_threads": 16,
+    "memory_total_gb": 27.21,
+    "running_in_docker": true
+  },
+  "source_resolution": "PDF source: existing project fallback ./PDFs; OWL source: existing project fallback ./company_server.owl. No source file was modified. ./data/pdfs was not present; reused the existing project ./PDFs directory (the same 10 source PDFs). ./data/ontology/knowledge_base.owl was not present; reused the existing project ./company_server.owl.",
+  "corpus": {
+    "pdf_dir": "/work/PDFs",
+    "owl_path": "/work/company_server.owl",
+    "pdf_files": [
+      {
+        "name": "01_prehlad_ontologie.pdf",
+        "path": "/work/PDFs/01_prehlad_ontologie.pdf",
+        "size_bytes": 47933,
+        "pages": 2,
+        "chunks": 4
+      },
+      {
+        "name": "02_hierarchia_tried.pdf",
+        "path": "/work/PDFs/02_hierarchia_tried.pdf",
+        "size_bytes": 49218,
+        "pages": 3,
+        "chunks": 6
+      },
+      {
+        "name": "03_objektove_vlastnosti.pdf",
+        "path": "/work/PDFs/03_objektove_vlastnosti.pdf",
+        "size_bytes": 47392,
+        "pages": 2,
+        "chunks": 4
+      },
+      {
+        "name": "04_datove_vlastnosti.pdf",
+        "path": "/work/PDFs/04_datove_vlastnosti.pdf",
+        "size_bytes": 47971,
+        "pages": 2,
+        "chunks": 3
+      },
+      {
+        "name": "05_katalog_obmedzeni.pdf",
+        "path": "/work/PDFs/05_katalog_obmedzeni.pdf",
+        "size_bytes": 51428,
+        "pages": 5,
+        "chunks": 7
+      },
+      {
+        "name": "06_pamatove_kategorie.pdf",
+        "path": "/work/PDFs/06_pamatove_kategorie.pdf",
+        "size_bytes": 49306,
+        "pages": 3,
+        "chunks": 5
+      },
+      {
+        "name": "07_katalog_serverov.pdf",
+        "path": "/work/PDFs/07_katalog_serverov.pdf",
+        "size_bytes": 50466,
+        "pages": 4,
+        "chunks": 8
+      },
+      {
+        "name": "08_oddelenia_a_sluzby.pdf",
+        "path": "/work/PDFs/08_oddelenia_a_sluzby.pdf",
+        "size_bytes": 47451,
+        "pages": 2,
+        "chunks": 5
+      },
+      {
+        "name": "09_disjunktnost_a_modelovanie.pdf",
+        "path": "/work/PDFs/09_disjunktnost_a_modelovanie.pdf",
+        "size_bytes": 48150,
+        "pages": 2,
+        "chunks": 5
+      },
+      {
+        "name": "10_kontrola_a_otazky.pdf",
+        "path": "/work/PDFs/10_kontrola_a_otazky.pdf",
+        "size_bytes": 48534,
+        "pages": 2,
+        "chunks": 5
+      }
+    ],
+    "pdf_warnings": [],
+    "pdf_files_indexed": 10,
+    "owl_records": 156,
+    "owl_chunks": 160,
+    "owl_indexed": true,
+    "index": {
+      "path": "/work/benchmark_results/run_2026-12-01_12-16-19/vector_store",
+      "chunk_count": 212,
+      "pdf_chunks": 52,
+      "ontology_chunks": 160,
+      "pdf_count": 10,
+      "built_at": "2026-12-01T12:16:49Z",
+      "fingerprint": "2d58431b2ba2f2cc53117418e92305d5097ce4c4eeb69f0c364cc6f2172b9ae7",
+      "embedding_model": "bge-m3",
+      "production_index_untouched": "/app/vector_store"
+    }
+  },
+  "model_validation": [
+    {
+      "model": "qwen3:4b",
+      "success": true,
+      "duration_seconds": 2.405,
+      "error": null,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 2.684,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.684,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "model": "gemma3:4b",
+      "success": true,
+      "duration_seconds": 4.056,
+      "error": null,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.688,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.688,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "success": true,
+      "duration_seconds": 5.56,
+      "error": null,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 4.949,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 4.949,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    }
+  ],
+  "warmups": [
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:17:03Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 2.375,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.684,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 2.684,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.684,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:20:10Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.159,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.684,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 2.684,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.684,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:23:11Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.161,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.684,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 2.684,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.684,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:26:16Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 2.622,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.967,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 2.967,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.967,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:30:05Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.184,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.967,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 2.967,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.967,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:33:38Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.207,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.967,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 2.967,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.967,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:38:01Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 2.927,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 3.622,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 3.622,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 3.622,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:42:02Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.191,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 3.622,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 3.622,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 3.622,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:45:54Z",
+      "model": "qwen3:4b",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.216,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 3.622,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "qwen3:4b",
+            "size_gb": 3.622,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 3.622,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:50:07Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 2.906,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.688,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.688,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.688,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:50:57Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.203,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.688,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.688,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.688,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:51:25Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.205,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.688,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.688,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.688,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:52:12Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 3.001,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.69,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.69,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.69,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:53:33Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.211,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.69,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.69,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.69,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:54:44Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.216,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.69,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.69,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.69,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:56:18Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 3.495,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.844,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.844,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.844,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:57:30Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.215,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.844,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.844,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.844,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T12:59:25Z",
+      "model": "gemma3:4b",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.214,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 2.844,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "gemma3:4b",
+            "size_gb": 2.844,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 2.844,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:01:23Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 4.902,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 4.949,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 4.949,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 4.949,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:03:57Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.242,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 4.949,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 4.949,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 4.949,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:06:30Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 2048,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.246,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 4.949,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 4.949,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 4.949,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:09:11Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 5.009,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 5.201,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 5.201,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 5.201,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:12:44Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.254,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 5.201,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 5.201,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 5.201,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:15:58Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 4096,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.281,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 5.201,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 5.201,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 5.201,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:19:47Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 4,
+      "duration_seconds": 5.324,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 5.834,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 5.834,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 5.834,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:23:35Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 6,
+      "duration_seconds": 0.255,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 5.834,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 5.834,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 5.834,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    },
+    {
+      "run_id": "2026-12-01_12-16-19",
+      "timestamp_utc": "2026-12-01T13:26:41Z",
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "context_window_tokens": 8192,
+      "retrieved_chunk_setting": 8,
+      "duration_seconds": 0.28,
+      "success": true,
+      "error_message": "",
+      "ollama_ps_size_gb": 5.834,
+      "ollama_ps_size_vram_gb": 0.0,
+      "gpu_offload_ratio": 0.0,
+      "excluded_from_benchmark": true,
+      "ps": {
+        "error": null,
+        "loaded_models": [
+          {
+            "name": "llama3.1:8b-instruct-q4_K_M",
+            "size_gb": 5.834,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          },
+          {
+            "name": "bge-m3:latest",
+            "size_gb": 1.159,
+            "size_vram_gb": 0.0,
+            "gpu_offload_ratio": 0.0
+          }
+        ],
+        "size_gb": 5.834,
+        "size_vram_gb": 0.0,
+        "gpu_offload_ratio": 0.0
+      }
+    }
+  ],
+  "warmup_count": 27,
+  "counts": {
+    "completed": 135,
+    "successful": 135,
+    "failed": 0,
+    "retries": 0,
+    "context_window_overruns": 24,
+    "output_limit_overruns": 45
+  },
+  "failures": [],
+  "files": {
+    "run_dir": "/work/benchmark_results/run_2026-12-01_12-16-19",
+    "csv": "/work/benchmark_results/run_2026-12-01_12-16-19/benchmark_results.csv",
+    "answers": "/work/benchmark_results/run_2026-12-01_12-16-19/answers.txt",
+    "summary": "/work/benchmark_results/run_2026-12-01_12-16-19/summary.md",
+    "run_config": "/work/benchmark_results/run_2026-12-01_12-16-19/run_config.json",
+    "warmups": "/work/benchmark_results/run_2026-12-01_12-16-19/warmups.csv",
+    "charts_dir": "/work/benchmark_results/run_2026-12-01_12-16-19/charts",
+    "benchmark_index": "/work/benchmark_results/run_2026-12-01_12-16-19/vector_store"
+  },
+  "notes": [
+    "The existing project pipeline was reused; no new inference backend, vector database or retrieval method was introduced.",
+    "A new benchmark-only index was created. The production rag_index and chat_db were not modified or deleted.",
+    "BIOS/iGPU allocation was only read (sysfs); it was never changed.",
+    "Warm-up requests are excluded from the 135 measured requests."
+  ],
+  "ollama_available_models": [
+    "llama3.1:8b-instruct-q4_K_M",
+    "gemma3:4b",
+    "qwen3:4b",
+    "bge-m3:latest"
+  ],
+  "chart_error": null,
+  "strict_context_valid": false,
+  "strict_output_limit_valid": false,
+  "api_success": true,
+  "chart_files": [
+    "/work/benchmark_results/run_2026-12-01_12-16-19/charts/01_generation_speed_by_model_context_chunks.png",
+    "/work/benchmark_results/run_2026-12-01_12-16-19/charts/02_generation_time_by_model_context_chunks.png",
+    "/work/benchmark_results/run_2026-12-01_12-16-19/charts/03_total_application_time_by_model_context_chunks.png",
+    "/work/benchmark_results/run_2026-12-01_12-16-19/charts/04_prompt_processing_time_by_model_context_chunks.png",
+    "/work/benchmark_results/run_2026-12-01_12-16-19/charts/05_retrieval_time_by_chunks.png",
+    "/work/benchmark_results/run_2026-12-01_12-16-19/charts/06_input_tokens_by_context_chunks.png"
+  ]
+}
