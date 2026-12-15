@@ -1724,16 +1724,6 @@ docker compose exec rag-app python test_rag.py --skip-llm
         ("AllDifferent", "Parsuje sa do knowledge.all_different, ale nepoužíva sa v odpovediach ani v prompte."),
     ]
     story.append(table(["Oblasť", "Overené obmedzenie"], limits, [4.2, 12.8], st, small=True))
-    story.append(
-        para(
-            "Najväčšie riziko pri obhajobe je tvrdenie, že ide o OWL reasoner alebo že "
-            "benchmark meria správnosť. Správna formulácia je: RAG asistent nad textovou "
-            "reprezentáciou OWL, s obmedzeným odvodzovaním a samostatným časovým benchmarkom. "
-            "Druhé riziko je prezentovať 135/135 ako plnú validitu; správne je „135/135 "
-            "API-level, ale strict context/output validita NIE“.",
-            st["note"],
-        )
-    )
 
     # 13 Vylepšenia
     add_chapter(story, 13, "Možné vylepšenia", st)
