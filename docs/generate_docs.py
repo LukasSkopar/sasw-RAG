@@ -513,7 +513,7 @@ def make_doc() -> BaseDocTemplate:
         topMargin=2.0 * cm,
         bottomMargin=2.0 * cm,
         title="Lokálny RAG nad ontológiou firemných serverov — Technická dokumentácia",
-        author="Autor: doplniť",
+        author="Lukáš Skopár",
         subject="Technická dokumentácia k školskému zadaniu",
         creator="docs/generate_docs.py",
     )
@@ -810,7 +810,7 @@ def build_story(agg, run_dir, config, charts, arch_path, st):
     cover_rows = [
         ("Predmet", "Sémantický a sociálny web"),
         ("Typ práce", "Školské zadanie — lokálna RAG aplikácia"),
-        ("Autor", "____________________________________  (doplniť)"),
+        ("Autor", "Lukáš Skopár"),
         ("Dátum", "9. december 2026"),
         ("Verzia dokumentu", "1.0"),
         ("Rozsah", "Technická dokumentácia k implementácii, testom a benchmarku"),
@@ -837,7 +837,7 @@ def build_story(agg, run_dir, config, charts, arch_path, st):
         para(
             "Dokument opisuje skutočnú implementáciu v projekte. Čísla výsledkov "
             "pochádzajú z uložených benchmarkov a testovacích artefaktov, nie z odhadov. "
-            "Miesta, ktoré treba doplniť ručne, sú označené.",
+            "Miesta, ktoré treba doplniť ručne (napr. screenshoty), sú označené.",
             st["small"],
         )
     )
@@ -1859,7 +1859,7 @@ volumes: [ollama_data, rag_index, chat_db]
         para(
             "Dokument bol vygenerovaný skriptom docs/generate_docs.py z reálnych CSV, "
             "JSON a testovacích dát. Pri zmene benchmarku alebo testovacej DB treba skript "
-            "spustiť znova. Miesto pre meno autora a screenshoty je potrebné doplniť ručne.",
+            "spustiť znova. Miesto pre screenshoty je potrebné doplniť ručne.",
             st["small"],
         )
     )
