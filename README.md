@@ -104,7 +104,7 @@ Cieľový notebook: AMD Ryzen 7 8845HS, 32 GB RAM, integrovaná AMD Radeon 780M,
 
 ```text
 PDFs/*.pdf ──pypdf──> text po stranách ──chunk 800/150──┐
-company_server.owl ──rdflib──> čitateľné záznamy ──────┤
+company_server.owl ──rdflib──> čitateľné záznamy ──chunk 1200/150──┤
                                                        ▼
                                       embeddingy bge-m3 (Ollama)
                                                        ▼
@@ -180,6 +180,8 @@ Vytvárajú sa čitateľné záznamy týchto typov:
 - `vlastnost` — doména, rozsah, inverzia, symetria, tranzitivita (alebo jej absencia), príklady,
 - `obmedzenie` — jednotlivé `owl:Restriction` uzly,
 - `definicia` — pamäťové intervaly, disjunktné skupiny, súhrny lokalít, správcov, služieb, zálohovania, vlastností a rozsahu ontológie.
+
+OWL záznamy sa delia na približne `1200` znakov s prekrytím `150` znakov (`ONTOLOGY_CHUNK_SIZE`, `ONTOLOGY_CHUNK_OVERLAP`); PDF chunk má `800/150`.
 
 Každý záznam má:
 
@@ -287,10 +289,10 @@ chat_db                 -> /app/data
 
 Modely sa v Dockerfile nesťahujú. Patria do volume `ollama_data` a sťahujú sa príkazmi `docker compose exec ollama ollama pull ...` po spustení Ollamy.
 
-`Dockerfile` používa `python:3.11-slim`, nainštaluje `requirements.txt`, skopíruje `app/` a `test_rag.py`, vytvorí `/app/data` a `/app/vector_store` a spustí:
+`Dockerfile` používa `python:3.11-slim`, nainštaluje `requirements.txt`, skopíruje `app/`, `test_rag.py` a `benchmark_rag.py`, vytvorí `/app/data` a `/app/vector_store` a spustí:
 
 ```bash
-streamlit run app/app.py --server.port=8501 --server.address=0.0.0.0
+streamlit run app/app.py --server.port=8501 --server.address=0.0.0.0 --server.headless=true --browser.gatherUsageStats=false
 ```
 
 PDF a OWL sa do image nekopírujú; pripája ich Compose read-only.
@@ -387,6 +389,8 @@ Skript `test_rag.py` overí:
 
 Predvolene spustí **5 otázok × 3 behy × 3 modely** (45 generovaní) a jednu zahrievaciu otázku pre každý model. Zahrievacie otázky sa do benchmarku neukladajú.
 
+Uložený `test_rag.db` v tomto projekte obsahuje 30 meraní, teda 10 otázok × 1 beh × 3 modely. Predvolený 5×3 režim je správanie skriptu, nie dôkaz plného 3-behového fair testu.
+
 V Dockeri:
 
 ```bash
@@ -480,8 +484,8 @@ Príklady nadväzných otázok po odpovedi o `blade01`:
 - **RAG nie je OWL DL reasoner.** Aplikácia nerobí úplné odvodzovanie, neoveruje konzistenciu celej ontológie a nevypočítava tranzitívny uzáver `dependsOn`. Odvodzuje iba to, čo je explicitne deklarované alebo bezpečne odvoditeľné (inverzie, symetria `connectedTo`, hierarchia tried, pamäťové intervaly).
 - Ontológia má otvorený svet. Chýbajúci údaj neznamená „nie“; znamená „nie je explicitne uvedený“.
 - Odpovede malých lokálnych modelov môžu byť nepresné alebo príliš stručné. Aplikácia zobrazuje zdroje, aby bolo možné overiť tvrdenia. V plnom 10-otázkovom teste môže napríklad Gemma3 občas vynechať otázku o disjunktnosti; test preto vyžaduje aspoň 5 správnych otázok na model, pričom všetkých 10 je dostupných cez `--all-questions`.
-- Model dostáva iba obmedzené kontextové okno. Pri 2048 tokenoch sa úryvky aj história skracujú a do promptu sa môže zmestiť menej úryvkov, než sa našlo; benchmark preto ukáže skutočný počet použitých úryvkov. Pri 4096 a 8192 je priestor väčší, ale spotreba RAM rastie.
-- Výstupná rezerva sa odvodzuje od kontextu: 2048 → 1024 tokenov, 4096 → 1400 tokenov, 8192 → 3072 tokenov. Rovnakú rezervu dostanú všetky tri modely pri rovnakom kontexte. Pri 4096 sa bežne zmestí všetkých 6 úryvkov; pri 2048 menej.
+- Model dostáva iba obmedzené kontextové okno. Pri 2048 a 4096 tokenoch sa úryvky aj história skracujú; prompt packer najprv skracuje text úryvkov a až potom uberá chunky. V benchmarku bolo pri všetkých kontextoch priemerne 6,00 použitých chunkov, ale pri 2048/4096 bol `context_truncated=true`. Pri 8192 je priestor väčší, ale spotreba RAM rastie.
+- Výstupná rezerva sa odvodzuje od kontextu: 2048 → 1024 tokenov, 4096 → 1400 tokenov, 8192 → 3072 tokenov. Rovnakú rezervu dostanú všetky tri modely pri rovnakom kontexte. Pri 4096 sa bežne zmestí všetkých 6 úryvkov; pri 2048 sa texty úryvkov výraznejšie skracujú.
 - `qwen3:4b` môže pri niektorých otázkach minúť celú výstupnú rezervu na uvažovanie. Aplikácia to deteguje, vyžiada krátku finálnu odpoveď a do benchmarku započíta obe volania. Toto je modelová vlastnosť tagu `qwen3:4b`, nie skrytý druhý model.
 - Odhad tokenov pred volaním je približný; skutočný počet vstupných tokenov ukáže `prompt_eval_count` z Ollamy.
 - 8B model môže byť na CPU pomalý. 4B modely by mali byť pohodlnejšie.
@@ -504,7 +508,7 @@ Predvolené hodnoty sú v `app/rag/config.py`:
 - Ollama: `http://ollama:11434`
 - predvolený kontext: 4096 tokenov; povolené 2048, 4096, 8192
 - predvolený počet úryvkov: 6; povolené 4, 6, 8
-- chunk: 800 znakov, prekrytie 150
+- chunk: PDF 800 znakov / prekrytie 150; OWL 1200 znakov / prekrytie 150
 - vektorový index: `/app/vector_store`
 - SQLite: `/app/data/rag_chat.db`
 - história: posledných 8 správ
@@ -516,11 +520,17 @@ Voliteľné premenné prostredia:
 | `OLLAMA_BASE_URL` | URL Ollama API |
 | `EMBEDDING_MODEL` | embedding model, predvolene `bge-m3` |
 | `GENERATION_MODELS` | čiarkou oddelený zoznam modelov |
+| `DEFAULT_GENERATION_MODEL` | predvolený model v UI, predvolene `qwen3:4b` |
 | `PDF_DIR` | alternatívny priečinok PDF (napr. lokálny vývoj) |
 | `OWL_PATH` | alternatívna cesta k OWL |
 | `VECTOR_STORE_DIR` | alternatívny priečinok indexu |
 | `SQLITE_PATH` | alternatívna cesta k SQLite |
 | `MODEL_KEEP_ALIVE` | Ollama keep-alive, predvolene `5m` |
+| `OLLAMA_READ_TIMEOUT` | timeout čítania Ollama v sekundách, predvolene `900` |
+| `EMBEDDING_READ_TIMEOUT` | timeout embeddingov v sekundách, predvolene `300` |
+| `EMBEDDING_BATCH_SIZE` | veľkosť dávky embeddingov, predvolene `8` |
+| `CHUNK_SIZE` | veľkosť PDF chunku v znakoch, predvolene `800` |
+| `CHUNK_OVERLAP` | prekrytie PDF chunku v znakoch, predvolene `150` |
 
 Lokálne spustenie mimo Dockeru (voliteľné):
 
@@ -613,10 +623,22 @@ Pozrite odpoveď a zdroje. Malé modely môžu ignorovať štruktúrované fakty
 ├── docker-compose.yml
 ├── requirements.txt
 ├── test_rag.py
+├── benchmark_rag.py
+├── benchmark_results/
+│   ├── run_2026-12-01_10-35-03/
+│   └── run_2026-12-01_12-16-19/
+├── docs/
+│   ├── Dokumentacia_RAG.pdf
+│   ├── generate_docs.py
+│   ├── grafy/
+│   ├── Používateľské rozhranie.png
+│   └── Používateľské rozhranie 1.png
 ├── README.md
 ├── .gitignore
 └── .dockerignore
 ```
+
+Dokumentácia je v `docs/Dokumentacia_RAG.pdf`; generuje sa skriptom `docs/generate_docs.py` z reálnych benchmarkových a testovacích dát. Grafy sú v `docs/grafy/`.
 
 Dáta mimo repozitára:
 
@@ -632,6 +654,7 @@ Dáta mimo repozitára:
 - pypdf
 - rdflib
 - SQLite + numpy (bez ChromaDB)
+- matplotlib (benchmarkové a dokumentačné grafy)
 - Docker Compose
 
 Žiadne cloudové API, žiadne platené služby, žiadne odosielanie dokumentov mimo lokálneho stroja.
