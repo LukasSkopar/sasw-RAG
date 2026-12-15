@@ -59,6 +59,8 @@ CHART_DIR = DOCS / "grafy"
 BENCH_ROOT = ROOT / "benchmark_results"
 
 OUT_PDF = DOCS / "Dokumentacia_RAG.pdf"
+UI_SCREENSHOT_CHAT = DOCS / "Používateľské rozhranie.png"
+UI_SCREENSHOT_COMPARE = DOCS / "Používateľské rozhranie 1.png"
 
 FONT_REGULAR = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 FONT_BOLD = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
@@ -837,7 +839,7 @@ def build_story(agg, run_dir, config, charts, arch_path, st):
         para(
             "Dokument opisuje skutočnú implementáciu v projekte. Čísla výsledkov "
             "pochádzajú z uložených benchmarkov a testovacích artefaktov, nie z odhadov. "
-            "Miesta, ktoré treba doplniť ručne (napr. screenshoty), sú označené.",
+            "Súčasťou dokumentácie sú aj screenshoty používateľského rozhrania.",
             st["small"],
         )
     )
@@ -1364,8 +1366,43 @@ Ak informácia chýba, povedz, že nemáš dostatočný podklad.
     ]
     story.append(table(["Časť UI", "Správanie", "Miesto"], ui_rows, [3.3, 10.0, 3.7], st, small=True))
     story.append(Spacer(1, 0.25 * cm))
-    story.append(para("[Sem vložiť screenshot: hlavná obrazovka aplikácie s otvorenou konverzáciou a zobrazenými zdrojmi.]", st["note"]))
-    story.append(para("[Sem vložiť screenshot: záložka Porovnanie modelov s tabuľkou a tlačidlami exportu CSV/JSON.]", st["note"]))
+    for screenshot in (UI_SCREENSHOT_CHAT, UI_SCREENSHOT_COMPARE):
+        if not screenshot.exists():
+            raise FileNotFoundError(f"Chýba screenshot používateľského rozhrania: {screenshot}")
+    screenshot_table = Table(
+        [
+            [
+                image_flowable(UI_SCREENSHOT_CHAT, max_width_cm=8.1, max_height_cm=5.6),
+                image_flowable(UI_SCREENSHOT_COMPARE, max_width_cm=8.1, max_height_cm=5.6),
+            ],
+            [
+                para("Obrázok 2: Hlavná obrazovka aplikácie — chat, história konverzácie a zobrazené zdroje úryvkov.", st["caption"]),
+                para("Obrázok 3: Záložka Porovnanie modelov — filtre, súhrn a export CSV/JSON.", st["caption"]),
+            ],
+        ],
+        colWidths=[8.35 * cm, 8.35 * cm],
+    )
+    screenshot_table.setStyle(
+        TableStyle(
+            [
+                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]
+        )
+    )
+    story.append(
+        KeepTogether(
+            [
+                para("<b>Ukážky používateľského rozhrania</b>", st["body_left"]),
+                Spacer(1, 0.12 * cm),
+                screenshot_table,
+            ]
+        )
+    )
 
     # 10 Docker
     add_chapter(story, 10, "Docker a nasadenie", st)
@@ -1859,7 +1896,7 @@ volumes: [ollama_data, rag_index, chat_db]
         para(
             "Dokument bol vygenerovaný skriptom docs/generate_docs.py z reálnych CSV, "
             "JSON a testovacích dát. Pri zmene benchmarku alebo testovacej DB treba skript "
-            "spustiť znova. Miesto pre screenshoty je potrebné doplniť ručne.",
+            "spustiť znova. Screenshoty používateľského rozhrania sú v kapitole 9.",
             st["small"],
         )
     )
