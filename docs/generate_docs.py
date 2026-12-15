@@ -61,6 +61,7 @@ BENCH_ROOT = ROOT / "benchmark_results"
 OUT_PDF = DOCS / "Dokumentacia_RAG.pdf"
 UI_SCREENSHOT_CHAT = DOCS / "Používateľské rozhranie.png"
 UI_SCREENSHOT_COMPARE = DOCS / "Používateľské rozhranie 1.png"
+UI_SCREENSHOT_WIDTH_CM = 13.5
 
 FONT_REGULAR = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 FONT_BOLD = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
@@ -620,6 +621,16 @@ def styles():
         spaceBefore=3,
         spaceAfter=9,
     )
+    shot_caption = ParagraphStyle(
+        "ShotCaption",
+        fontName="DejaVuSans-Oblique",
+        fontSize=8.0,
+        leading=10.0,
+        alignment=TA_CENTER,
+        textColor=MID_GREY,
+        spaceBefore=2,
+        spaceAfter=3,
+    )
     table_cell = ParagraphStyle(
         "TableCell",
         fontName="DejaVuSans",
@@ -725,6 +736,7 @@ def styles():
         "h2": h2,
         "small": small,
         "caption": caption,
+        "shot_caption": shot_caption,
         "table_cell": table_cell,
         "table_header": table_header,
         "table_small": table_small,
@@ -1365,22 +1377,20 @@ Ak informácia chýba, povedz, že nemáš dostatočný podklad.
         ("Reindexácia", "manuálne tlačidlo; automaticky iba pri prázdnom indexe", "app.py:526-548, 724-737"),
     ]
     story.append(table(["Časť UI", "Správanie", "Miesto"], ui_rows, [3.3, 10.0, 3.7], st, small=True))
-    story.append(Spacer(1, 0.25 * cm))
+    story.append(Spacer(1, 0.15 * cm))
     for screenshot in (UI_SCREENSHOT_CHAT, UI_SCREENSHOT_COMPARE):
         if not screenshot.exists():
             raise FileNotFoundError(f"Chýba screenshot používateľského rozhrania: {screenshot}")
+    shot_width = UI_SCREENSHOT_WIDTH_CM * cm
     screenshot_table = Table(
         [
-            [
-                image_flowable(UI_SCREENSHOT_CHAT, max_width_cm=8.1, max_height_cm=5.6),
-                image_flowable(UI_SCREENSHOT_COMPARE, max_width_cm=8.1, max_height_cm=5.6),
-            ],
-            [
-                para("Obrázok 2: Hlavná obrazovka aplikácie — chat, história konverzácie a zobrazené zdroje úryvkov.", st["caption"]),
-                para("Obrázok 3: Záložka Porovnanie modelov — filtre, súhrn a export CSV/JSON.", st["caption"]),
-            ],
+            [image_flowable(UI_SCREENSHOT_CHAT, max_width_cm=UI_SCREENSHOT_WIDTH_CM, max_height_cm=9.0)],
+            [para("Obrázok 2: Chat s históriou konverzácie a zobrazenými zdrojmi.", st["shot_caption"])],
+            [image_flowable(UI_SCREENSHOT_COMPARE, max_width_cm=UI_SCREENSHOT_WIDTH_CM, max_height_cm=9.0)],
+            [para("Obrázok 3: Porovnanie modelov s filtrami a exportom CSV/JSON.", st["shot_caption"])],
         ],
-        colWidths=[8.35 * cm, 8.35 * cm],
+        colWidths=[shot_width],
+        hAlign="CENTER",
     )
     screenshot_table.setStyle(
         TableStyle(
@@ -1398,7 +1408,7 @@ Ak informácia chýba, povedz, že nemáš dostatočný podklad.
         KeepTogether(
             [
                 para("<b>Ukážky používateľského rozhrania</b>", st["body_left"]),
-                Spacer(1, 0.12 * cm),
+                Spacer(1, 0.10 * cm),
                 screenshot_table,
             ]
         )
