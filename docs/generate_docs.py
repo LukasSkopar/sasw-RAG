@@ -436,7 +436,7 @@ def make_charts(agg: dict, models: list[str]) -> dict[str, Path]:
 def make_architecture_image(path: Path) -> Path:
     fig, ax = plt.subplots(figsize=(9.2, 10.8), dpi=180)
     ax.set_xlim(0, 10)
-    ax.set_ylim(-0.95, 12.05)
+    ax.set_ylim(-0.95, 12.80)
     ax.axis("off")
 
     def box(x, y, w, h, title, body, fill="#EAF1F7", edge="#2B5F86"):
@@ -492,7 +492,7 @@ def make_architecture_image(path: Path) -> Path:
     arrow(5.0, 2.15, 5.0, 1.60)
     arrow(5.0, 0.55, 5.0, 0.20)
 
-    ax.text(5.0, 11.85, "Architektúra RAG aplikácie", ha="center", va="top", fontsize=11, weight="bold", color="#18324B")
+    ax.text(5.0, 12.62, "Architektúra RAG aplikácie", ha="center", va="top", fontsize=11, weight="bold", color="#18324B")
     fig.tight_layout(pad=0.2)
     fig.savefig(path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
